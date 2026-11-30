@@ -53,4 +53,12 @@ const requestLimiter = rateLimit({
     message: { error: "⛔ Too many requests from this connection. Try again later." }
 });
 
-module.exports = { publicReadLimiter, apiLimiter, authLimiter, loginLimiter, orderLimiter, requestLimiter };
+// RAM RUSH: a ticket and a score per run. A quick death is a run every few seconds, so a busy player
+// makes a hundred calls an hour; four hundred from one address is a script.
+const gameLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 400,
+    message: { error: "⛔ Too many game requests from this connection. Try again later." }
+});
+
+module.exports = { publicReadLimiter, apiLimiter, authLimiter, loginLimiter, orderLimiter, requestLimiter, gameLimiter };

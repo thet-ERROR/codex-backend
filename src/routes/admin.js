@@ -9,6 +9,8 @@ const { asString } = require('../lib/validation');
 const { generateSecret, verify, otpauthUrl, base32Encode } = require('../lib/totp');
 const { keyConfigured, seal, open } = require('../lib/secret-box');
 const User = require('../models/user');
+const { RamRushRun, RamRushScore } = require('../models/ramrush');
+const { clearBoards } = require('../lib/ramrush');
 const { AdminSecurity, getAdminSecurity } = require('../models/admin-security');
 
 const router = require('express').Router();
@@ -32,6 +34,9 @@ router.delete('/api/users/:id', auth, async (req, res) => {
     try {
         const deleted = await User.findByIdAndDelete(req.params.id);
         if (!deleted) return res.status(404).json({ error: "User not found" });
+        // their RAM RUSH scores and ticket go with them
+        await Promise.all([RamRushScore.deleteMany({ user: deleted._id }), RamRushRun.deleteMany({ user: deleted._id })]);
+        clearBoards();
         res.json({ success: true });
     } catch (e) { console.error("Delete user failed:", e); res.status(400).json({ error: "Invalid user id" }); }
 });
