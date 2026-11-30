@@ -84,6 +84,7 @@ app.use(require('./src/routes/vote'));
 app.use(require('./src/routes/reviews'));
 app.use(require('./src/routes/orders'));
 app.use(require('./src/routes/newsletter'));
+app.use(require('./src/routes/ramrush'));
 
 // --- 🛡️ SECURITY LAYER 6: UNKNOWN ROUTES & UNCAUGHT ERRORS ---
 // Anything under /api/ that doesn't match a route above (typos, probing, old client versions)
