@@ -11,6 +11,9 @@ const pcSchema = new mongoose.Schema({
     name: String, price: String, priceCents: { type: Number, min: 0 }, description: String, lore: String, loreEl: String, stock: { type: Number, default: 1 },
     images: [String], status: { type: String, default: 'available' }, category: { type: String, default: 'drop' },    
     multitasking: { type: Number, default: 0 },
+    // New or used: the shop sells both, so each PC says which, by its price. Empty = the admin hasn't said yet
+    // (the card then shows nothing, and the panel reminds him); never guessed as "new".
+    condition: { type: String, enum: ['', 'new', 'used'], default: '' },
     specs: { cpu: String, gpu: String, ram: String, ssd: String, mobo: String, psu: String, case: String },
     // Benchmark scores for the CPU and the GPU (one scale for every PC, e.g. PassMark), typed in by
     // the admin. The VS window turns two of them into a real "+X%" — a CPU's name alone can't say
